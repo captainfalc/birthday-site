@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Purvi ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* 💌 LETTER SCREEN */
+        #letterScreen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1a1a1a, black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* 🎬 MAIN */
+        #mainContent {
+            display: none;
+            opacity: 0;
+            transition: 0.8s ease;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-size: 2.6em;
+            text-shadow: 0 0 20px crimson;
+        }
+
+        .message {
+            max-width: 700px;
+            margin: auto;
+            min-height: 100px;
+            font-size: 1.2em;
+        }
+
+        /* 📸 SLIDESHOW */
+        .slideshow-container {
+            width: 330px;
+            height: 430px;
+            margin: 10px auto 30px auto;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: black;
+
+            /* ⭐ FIX: center image like cinema frame */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease;
+
+            /* ⭐ FIX: perfect centering */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* ⏭️ BUTTON */
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            background: crimson;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* 💍 ENDING */
+        #ending {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: black;
+            color: white;
+
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        /* when active */
+        #ending.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #ending h2 {
+            font-size: 3.2em;
+            /* 🔥 increased font */
+            text-shadow: 0 0 25px crimson;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 10px crimson;
+            }
+
+            to {
+                text-shadow: 0 0 35px red;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 💌 LETTER -->
+    <div id="letterScreen">
+        <div class="letter" onclick="openLetter()">
+            💌 Open Your Story
+        </div>
+    </div>
+
+    <!-- 🎬 MAIN -->
+    <div id="mainContent">
+
+        <h1>Happy Birthday Purvi ❤️🎂</h1>
+
+        <p class="message" id="typedText"></p>
+
+        <!-- 📸 SLIDESHOW -->
+        <div class="slideshow-container">
+            <img class="slide" src="https://i.postimg.cc/QtmRRr1c/20251102-182625.jpg"> <img class="slide"
+                src="https://i.postimg.cc/1tBLLZwG/20251122-005925.jpg"> <img class="slide"
+                src="https://i.postimg.cc/26GPPfhd/20251223-202804.jpg"> <img class="slide"
+                src="https://i.postimg.cc/4dsDL37t/20251227-162135.jpg"> <img class="slide"
+                src="https://i.postimg.cc/Tw0ZZXgD/20251231-194118.jpg"> <img class="slide"
+                src="https://i.postimg.cc/QtmRRr1m/20251231-195755.jpg"> <img class="slide"
+                src="https://i.postimg.cc/XJLTT0ds/20260103-212134.jpg"> <img class="slide"
+                src="https://i.postimg.cc/qRw99dy6/20260115-215103.jpg"> <img class="slide"
+                src="https://i.postimg.cc/G2KZZ1Gg/20260118-182258.jpg"> <img class="slide"
+                src="https://i.postimg.cc/NMB3J094/20260125-201123.jpg"> <img class="slide"
+                src="https://i.postimg.cc/pTCggtzn/20260202-214803.jpg"> <img class="slide"
+                src="https://i.postimg.cc/Y9RJJwYJ/20260222-224943.jpg">
+        </div>
+
+    </div>
+
+    <!-- 💍 ENDING -->
+    <div id="ending" style="display:none;">
+        My dearest Purvi 💖<br><br>
+        From the moment you came into my life, everything became beautiful ✨
+        You are my happiness, my peace, and my forever ❤️
+        I pray god gives you all the happiness in the world and keeps you smiling always 😊
+
+    </div>
+
+    <!-- 🎵 MUSIC -->
+
+
+    <script>
+
+        let slides = document.querySelectorAll(".slide");
+        let index = 0;
+        let audioCtx;
+        let buffer;
+        let source;
+        let gain;
+        let audioReady = false;
+
+        // preload audio (IMPORTANT)
+        async function loadAudio() {
+            if (audioReady) return;
+
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+            const res = await fetch(
+                "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a2b6b3.mp3?filename=romantic-piano-ambient-112191.mp3"
+            );
+
+            const arrayBuffer = await res.arrayBuffer();
+            buffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+            audioReady = true;
+        }
+        /* 💌 OPEN LETTER */
+        async function openLetter() {
+            document.getElementById("letterScreen").style.display = "none";
+
+            let main = document.getElementById("mainContent");
+            main.style.display = "block";
+            setTimeout(() => main.style.opacity = 1, 100);
+
+            typeText();
+            startSlides();
+
+            // ⚠️ MUST be inside click event flow
+            await loadAudio();
+            await playMusic();
+        }
+
+        /* 🎵 MUSIC FIX */
+        async function playMusic() {
+            if (!audioReady) await loadAudio();
+
+            if (audioCtx.state === "suspended") {
+                await audioCtx.resume();
+            }
+
+            // stop old sound if exists
+            if (source) {
+                try { source.stop(); } catch (e) { }
+            }
+
+            source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+
+            gain = audioCtx.createGain();
+            gain.gain.value = 0;
+
+            source.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            source.start();
+
+            // 🎬 smooth fade-in
+            let v = 0;
+            let fade = setInterval(() => {
+                if (v < 0.7) {
+                    v += 0.03;
+                    gain.gain.value = v;
+                } else {
+                    clearInterval(fade);
+                }
+            }, 60);
+        }
+
+        /* 💬 TYPING EFFECT */
+        let text = "A story written in memories... ❤️ You are my peace forever.";
+        let i = 0;
+
+        function typeText() {
+            if (i < text.length) {
+                document.getElementById("typedText").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeText, 25);
+            }
+        }
+
+        /* 📸 SLIDES */
+        function showSlide(i) {
+            slides.forEach(s => s.classList.remove("active"));
+            slides[i].classList.add("active");
+        }
+
+        function nextSlide() {
+            index++;
+            if (index >= slides.length) index = 0;
+            showSlide(index);
+        }
+
+        /* start first slide */
+        function autoSlide() {
+            setInterval(() => {
+                nextSlide();
+            }, 2000);
+        }
+
+        autoSlide();
+
+        function showEnding() {
+            document.getElementById("mainContent").style.display = "none";
+
+            let end = document.getElementById("ending");
+            end.style.display = "flex";
+
+            // allow animation to trigger
+            setTimeout(() => {
+                end.classList.add("show");
+            }, 50);
+        }
+        function nextSlide() {
+            index++;
+
+            if (index >= slides.length) {
+                showEnding();   // 💍 THIS MAKES IT APPEAR
+                return;
+            }
+
+            showSlide(index);
+        }
+        window.addEventListener("click", async () => {
+            if (!audioCtx) {
+                await initAudioEngine();
+            }
+        }, { once: true });
+        document.body.addEventListener("click", async () => {
+            if (!audioReady) {
+                await loadAudio();
+            }
+
+            if (audioCtx && audioCtx.state === "suspended") {
+                await audioCtx.resume();
+            }
+        }, { once: true });
+
+    </script>
+
+</body>
+
+</html>
